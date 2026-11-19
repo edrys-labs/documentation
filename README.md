@@ -175,7 +175,7 @@ The note above the cards is a reminder that your classrooms are stored only in t
 
     --{{0}}--
 Teachers configure the classroom through the ⚙️ `Settings` button next to the class name in the rooms menu (☰).
-The settings are split into the tabs Main, Members, Modules, Stations, Import / Export and Communication.
+The settings are split into the tabs Main, Members, Modules, Stations, Design, Import / Export and Communication.
 Changes are applied to everyone in the classroom as soon as you click `Save`. Until then, `Unsaved changes` is shown next to the button.
 
 ### Main Settings
@@ -327,6 +327,163 @@ A renamed room matches both its new name and its number, so `Group B` and `Room 
 If no module is configured for a room, the room shows a short note instead.
 
 
+### Design
+
+    --{{0}}--
+In `Settings` → `Design` you choose how the classroom looks for everyone in it: its colors, font, corners and text size.
+Three designs are built in, and you can make your own.
+
+<section>
+
+| Design     | Looks                                                                                              |
+| ---------- | -------------------------------------------------------------------------------------------------- |
+| `Standard` | the usual edrys look                                                                               |
+| `Compact`  | smaller text, nearly square corners and a white top bar; fits more modules on screen               |
+| `Playful`  | bigger text, round shapes, a yellow top bar, thick outlines and a color per module; good for younger learners |
+| `Custom`   | your own colors, corners and text size, on top of one of the three                                 |
+
+</section>
+
+    --{{0}}--
+The classroom shows the design you pick right away, so you can try them out; it is applied to everyone only when you click `Save`.
+
+<section>
+
+- Everyone keeps their own `Light`, `Dark` or `System` choice: every design has a light and a dark half.
+- The start page and every other page outside a classroom always use `Standard`.
+- Only the classroom around the modules changes. The modules keep their own look; modules that use the edrys-labs style take the design's main color for their buttons (see [Styling](#Styling)).
+- On phones, the top bar and the rooms menu keep their sizes, so everything stays easy to tap.
+
+</section>
+
+![Design Settings](images/design-settings.png)
+
+#### Your own design
+
+    --{{0}}--
+Pick `Custom` to make your own design. The form below the cards changes the main parts:
+
+<section>
+
+| Field         | Changes                                                                                                     |
+| ------------- | ----------------------------------------------------------------------------------------------------------- |
+| `Starts from` | the design yours is based on: every color and size you don't set comes from it                              |
+| `Font`        | Noto Sans, IBM Plex Sans or Fredoka                                                                         |
+| `Colors for`  | which half the colors below change, `Light` or `Dark`; the classroom shows that half while you edit it      |
+| colors        | `Main color` (buttons and other main actions), `Background` (behind the modules) and `Top bar`             |
+| `Corners`     | all corners at once, from `Square` to `Round`                                                               |
+| `Text size`   | all text at once, from `Smaller` to `Larger`                                                                |
+
+</section>
+
+    --{{0}}--
+The text on the main color and on the top bar turns black or white by itself, whichever reads better.
+The reset button next to a color takes it back to the design yours starts from.
+Picking one of the three built-in designs removes your own design from the class, so download it first if you want to keep it.
+
+    --{{1}}--
+Everything else is set in a design file: `Download design file` saves your design as a YAML file, which you can edit and load again with `Upload design file`.
+The download holds only what you changed; the next section lists every field the file can have.
+Lines that edrys-lite cannot use are listed below the buttons with the reason, and the rest of the file still applies.
+
+#### Design file
+
+    --{{0}}--
+A design file is a YAML or JSON file of up to 50 KB. All fields are optional: whatever is missing comes from `base`.
+
+```yaml
+name: Forest
+base: standard
+font: noto-sans
+shape:
+  radius-card: 16px
+  radius-control: 10px
+text:
+  text-13: 14px
+sizes:
+  bar: 60px
+  module-head: 40px
+extras:
+  title-case: uppercase
+  title-spacing: 0.05em
+light:
+  colors:
+    primary: '#2d6a4f'
+    on-primary: '#ffffff'
+    background: '#e3eee6'
+    surface-variant: '#1b4332'
+    on-surface-variant: '#ffffff'
+    bar-active: '#2d6a4f'
+    focus: '#2d6a4f'
+    primary-tint: '#d8f3dc'
+    primary-text: '#1b4332'
+dark:
+  colors:
+    primary: '#52b788'
+    on-primary: '#081c15'
+    background: '#14241c'
+    surface-variant: '#081c15'
+    bar-active: '#1b4332'
+    focus: '#95d5b2'
+    primary-tint: '#1b4332'
+    primary-text: '#b7e4c7'
+```
+
+    --{{1}}--
+Sizes are given in pixels, as `12`, `"12"` or `12px`, with up to two decimals (`13.5px`). Colors are written as `#rrggbb`; in YAML, put them in quotes, because `#` starts a comment.
+
+<section>
+
+| Field                  | Values                                                                                                                                   |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `name`                 | the name shown in the settings, up to 40 characters                                                                                      |
+| `base`                 | `standard` (default), `compact` or `playful`                                                                                             |
+| `font`                 | `noto-sans`, `ibm-plex-sans` or `fredoka`                                                                                                |
+| `shape`                | corners `radius-dialog`, `radius-card` (cards, modules, menus), `radius-row` (list rows, chat messages), `radius-control` (buttons, fields), `radius-chip` (small buttons, tooltips), `radius-tile` (small room tiles), `radius-pill` (badges): 0 to 64, or 999 for fully round; `line`: 0 to 6, the width of the lines beside the rooms menu and the chat, below a module's header, and of Playful's outlines |
+| `text`                 | `text-10`, `text-11`, `text-12`, `text-13`, `text-14`, `text-15`, `text-16`, `text-17`, `text-18`, `text-20`, `text-22`: 8 to 40; each is named after its size in Standard, so `text-13: 14px` makes text that is 13 px in Standard 14 px |
+| `sizes`                | `bar` (height of the top bar) 32 to 120, `drawer` (width of the rooms menu) 160 to 480, `chat` (width of the chat) 240 to 600, `bar-button` (buttons on the top bar) and `module-head` (a module's header) 20 to 72 |
+| `extras`               | `title-case`: `none` or `uppercase` for module titles; `title-spacing`: `normal` or 0 to `0.3em`; with `base: playful` only: `dots` (`true` or `false`, the dotted background) and `shadow-offset` (0 to 16, the hard shadows) |
+| `light`, `dark`        | `colors`: the colors of that half, by the names below                                                                                    |
+
+</section>
+
+    --{{2}}--
+The colors have the following names. The last group is drawn only with `base: playful`.
+
+<section>
+
+| Part                | Colors                                                                                                                                                       |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| page                | `background` (behind the modules), `on-background`, `surface` (dialogs, cards), `on-surface` (text on it)                                                    |
+| actions and status  | `primary` (main actions), `on-primary`, `secondary`, `error`, `info`, `success`, `warning`                                                                    |
+| top bar             | `surface-variant` (top bar and footer), `on-surface-variant` (text on it), `bar-icon`, `bar-active` (pressed button, room name), `bar-line`, `bar-divider`  |
+| rooms menu and chat | `panel`, `panel-line` (its outer line), `panel-divider` (lines inside), `room-current`, `room-hover`, `avatar`, `message`, `message-edge`, `own-message`, `you`, `teacher`, `teacher-tint` |
+| modules             | `module` (frame), `module-head` (header), `module-line` (below the header), `module-edge` (around the frame), `module-icon`                                  |
+| text and lines      | `text-2` (second text), `muted`, `faint` (drag handles), `link`, `focus`, `line` (outlines of buttons and fields), `dashed`, `field`, `field-line`          |
+| tints and notices   | `primary-tint`, `primary-text` (text on it), `info-tint`, `success-tint`, `warning-tint`, `danger-tint`, `danger-line`, `danger-fill`, `badge` (unread dot) |
+| settings and menus  | `row`, `row-edge`, `icon-tile`, `tonal`, `subtle`, `segment`, `track`, `spinner`, `menu`, `menu-line`, `toast`, `on-toast`, `toast-action`                   |
+| Playful             | `ink` (outlines), `pop` (shadow of modules and dialogs), `pop-2` (shadow of buttons and the current room), `dots`, `head-1` to `head-4` (module headers), `person-1` to `person-4` (chat messages, one color per person) |
+
+</section>
+
+    --{{3}}--
+In a lab file, the design goes under `meta`: `design: custom` and the design file's content under `customDesign`.
+A design file holds values only, never CSS: lab files are often loaded from elsewhere without being read, and CSS could load images from other servers, which would show them who is in the class, or hide parts of the classroom.
+So everyone's browser checks the design before showing it, and leaves out anything it cannot use.
+
+      {{3}}
+```yaml
+meta:
+  design: custom
+  customDesign:
+    name: Forest
+    base: standard
+    light:
+      colors:
+        primary: '#2d6a4f'
+```
+
+
 ### Backup, Restore and Templates
 
     --{{0}}--
@@ -352,6 +509,8 @@ meta:
   description: description of the lab
   defaultNumberOfRooms: number of rooms
   teacherMovesStudents: true if only teachers move students between rooms
+  design: standard, compact, playful or custom (see Design)
+  customDesign: the class's own design, for custom (see Design file)
 modules:
   - url: url of the module
     config: available for everyone
@@ -1849,6 +2008,12 @@ Take colours from the `--edrys-*` variables instead of writing hex values; then 
     --{{0}}--
 The full list is at the top of [edrys-module.css](https://github.com/edrys-labs/edrys-lite/blob/main/static/module/edrys-module.css).
 JavaScript reads them with `getComputedStyle(document.documentElement).getPropertyValue("--edrys-bg")`, and re-applies them in [`Edrys.onTheme`](#Event-Handling).
+
+    --{{1}}--
+`--edrys-primary` and `--edrys-on-primary` follow the classroom's [design](#Design): in a class with another main color, edrys.js sets them to it, so the module's main buttons match the classroom.
+The other variables, the fonts and the sizes stay the same in every design.
+Use `--edrys-primary` for the main action only (`button.primary` does), so a module looks right whatever color a teacher picks.
+When only the main color changes, for example when a teacher saves a new design, `Edrys.onTheme` handlers are not called; code that colors something with it in JavaScript reads it again when it draws.
 
 #### Layout
 
