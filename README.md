@@ -75,7 +75,7 @@ All you need is a modern browser and the link to a classroom.
 - Classrooms are made of _modules_: editors, terminals, camera streams, task descriptions, ...
 - Remote hardware (e.g. an Arduino) can be shared with students through _stations_
 
-!?[edrys-Lite tutorial: remote Arduino lab](https://www.youtube.com/watch?v=SSuDf0Idthk)
+Want to see a full lab built end to end? Watch the video in [Tutorial: Build an Arduino Remote Lab](#Tutorial:-Build-an-Arduino-Remote-Lab).
 
 ### Roles
 
@@ -687,6 +687,8 @@ The same principles apply to any other lab devices, since modules can be reused,
     --{{0}}--
 In this tutorial you build the lab described above, step by step: students write code in the browser, press Execute, and the code is compiled and uploaded to a real Arduino Uno, while a camera shows the board.
 
+!?[edrys-Lite tutorial: remote Arduino lab](https://www.youtube.com/watch?v=SSuDf0Idthk)
+
 <section>
 
 **You need**
@@ -836,6 +838,8 @@ Ready-made labs like this one are listed under `Create a class` → `From a read
     --{{0}}--
 AI agents such as Claude Code, GitHub Copilot or Cursor can help you build labs and modules, and they can answer your students' questions while they work.
 All of this is optional: a classroom works exactly the same without it, and nothing is set up on the hosted edrys-lite.
+
+!?[edrys-Lite tutorial: AI agents](https://www.youtube.com/watch?v=IEkxwEfK3rs)
 
 <section>
 
