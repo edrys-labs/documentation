@@ -133,7 +133,7 @@ Every new classroom starts with a **welcome guide** in the Lobby, which walks yo
 It is an ordinary Markdown module, so you can edit or delete it at any time in `Settings` → `Modules`.
 
       {{2}}
-![Edrys initial classroom](images/edrys-initial-classroom.png)
+![edrys-lite initial classroom](images/edrys-initial-classroom.png)
 
     --{{3}}--
 The button in the top left corner (☰) opens the rooms menu. It lists the rooms and the people in them, and the ⚙️ `Settings` button next to the class name.
@@ -250,7 +250,7 @@ Open `Settings` → `Modules` to add them.
 
     --{{1}}--
 Click on `Explore modules` to open the Modules Explorer, and add a module to the classroom with its `Add` button.
-The most frequently used modules are listed first; the ⓘ button leads to a module's github repository.
+The most frequently used modules are listed first; the ⓘ button leads to a module's GitHub repository.
 
       {{1}}
 ![Add Module from Explorer](images/add-module-0.png)
@@ -264,13 +264,13 @@ You can copy the URL of a module, paste it into the `Module URL` field and click
 ![Add Module](images/add-module-1.png)
 
     --{{3}}--
-Some of the most used edrys modules are:
+Some of the most used edrys-lite modules are:
 
       {{3}}
 - [Markdown-IT](https://github.com/edrys-labs/module-markdown-it): Task descriptions and instructions written in Markdown.
-- [Code Editor](https://github.com/edrys-labs/module-monaco-editor): A collaborative code editor that supports multiple languages.
-- [PyxTerm.js Terminal](https://github.com/edrys-labs/module-pyxtermjs): A terminal on a station, e.g. to compile and upload the code from the editor.
-- [Video Stream](https://github.com/edrys-labs/module-streaming): Streams a camera from a station to the students.
+- [Monaco Editor](https://github.com/edrys-labs/module-monaco-editor): A collaborative code editor that supports multiple languages.
+- [Python Terminal-Server](https://github.com/edrys-labs/module-pyxtermjs): A terminal on a station, e.g. to compile and upload the code from the editor.
+- [Station Streaming](https://github.com/edrys-labs/module-streaming): Streams a camera from a station to the students.
 - More modules can be found at: https://github.com/topics/edrys-module
 
 ### Configuring Modules
@@ -337,7 +337,7 @@ Three designs are built in, and you can make your own.
 
 | Design     | Looks                                                                                              |
 | ---------- | -------------------------------------------------------------------------------------------------- |
-| `Standard` | the usual edrys look                                                                               |
+| `Standard` | the usual edrys-lite look                                                                               |
 | `Compact`  | smaller text, nearly square corners and a white top bar; fits more modules on screen               |
 | `Playful`  | bigger text, round shapes, a yellow top bar, thick outlines and a color per module; good for younger learners |
 | `Custom`   | your own colors, corners and text size, on top of one of the three                                 |
@@ -496,7 +496,7 @@ If you have to restore a class after that, create a new class and restore the ba
 ![Load Config](images/load-config.png)
 
     --{{2}}--
-Under `Download` you can save the configuration as a YAML or JSON file, whereby we prefer YAML for its better readability.
+Under `Download` you can save the configuration as a YAML or JSON file; we recommend YAML because it is easier to read.
 The result looks similar to the following example, which can be modified manually or shared with others.
 
      {{2}}
@@ -633,7 +633,8 @@ Stations can run on any device with a browser, including servers, laptops, Raspb
 ### Opening a Station
 
     --{{0}}--
-In `Settings` → `Stations` you find the station link of your classroom, with buttons to copy or open it. Open it on the device that should become the station (only a teacher can open a station).
+In `Settings` → `Stations` you find the station link of your classroom, with buttons to copy or open it. Only a teacher can open a station, so normally you open it in a new tab of the same browser you created the classroom in, on the computer that should become the station.
+To run the station on another device, first add that browser's User ID as a teacher in `Settings` → `Members`.
 The link looks like the classroom link, but contains `station` instead of `classroom`, so the browser knows that it has to operate in station mode.
 Below the link, `Connected stations` lists the stations that are open right now, with the number of people in each.
 
@@ -661,12 +662,12 @@ In this example, a university would like to give its students remote access to i
 
     --{{1}}--
 To achieve this, each Arduino is connected to a computer with internet access (in this example a Raspberry Pi), and a station is opened in each computer's browser.
-We can use a USB webcam with the [Station-Stream](https://github.com/edrys-labs/module-streaming) module to let students see the Arduino, the [Code Editor](https://github.com/edrys-labs/module-monaco-editor) module to let students write code, and the [PyxTerm.js Terminal](https://github.com/edrys-labs/module-pyxtermjs) module to compile and upload it, which needs a small server running locally to connect the Arduino to the browser.
+We can use a USB webcam with the [Station Streaming](https://github.com/edrys-labs/module-streaming) module to let students see the Arduino, the [Monaco Editor](https://github.com/edrys-labs/module-monaco-editor) module to let students write code, and the [Python Terminal-Server](https://github.com/edrys-labs/module-pyxtermjs) module to compile and upload it, which needs a small server running locally to connect the Arduino to the browser.
 
       {{1}}
-1. [Station-Stream](https://github.com/edrys-labs/module-streaming)
-2. [Code Editor](https://github.com/edrys-labs/module-monaco-editor)
-3. [PyxTerm.js Terminal](https://github.com/edrys-labs/module-pyxtermjs)
+1. [Station Streaming](https://github.com/edrys-labs/module-streaming)
+2. [Monaco Editor](https://github.com/edrys-labs/module-monaco-editor)
+3. [Python Terminal-Server](https://github.com/edrys-labs/module-pyxtermjs)
 
     --{{2}}--
 The overall setup for one station could look like this:
@@ -687,7 +688,7 @@ The same principles apply to any other lab devices, since modules can be reused,
     --{{0}}--
 In this tutorial you build the lab described above, step by step: students write code in the browser, press Execute, and the code is compiled and uploaded to a real Arduino Uno, while a camera shows the board.
 
-!?[edrys-Lite tutorial: remote Arduino lab](https://www.youtube.com/watch?v=SSuDf0Idthk)
+!?[edrys-lite tutorial: remote Arduino lab](https://www.youtube.com/watch?v=SSuDf0Idthk)
 
 <section>
 
@@ -703,16 +704,16 @@ In this tutorial you build the lab described above, step by step: students write
 | Module                                                               | Shown in | Job                                                  |
 | -------------------------------------------------------------------- | -------- | ---------------------------------------------------- |
 | [Markdown-IT](https://github.com/edrys-labs/module-markdown-it)      | Lobby    | explains the lab                                     |
-| [Code Editor](https://github.com/edrys-labs/module-monaco-editor)    | Station  | students write the code and press Execute            |
-| [Video Stream](https://github.com/edrys-labs/module-streaming)       | Station  | shows the board through the webcam                   |
-| [PyxTerm.js Terminal](https://github.com/edrys-labs/module-pyxtermjs) | Station  | compiles and uploads the code, shows the serial output |
+| [Monaco Editor](https://github.com/edrys-labs/module-monaco-editor)    | Station  | students write the code and press Execute            |
+| [Station Streaming](https://github.com/edrys-labs/module-streaming)       | Station  | shows the board through the webcam                   |
+| [Python Terminal-Server](https://github.com/edrys-labs/module-pyxtermjs) | Station  | compiles and uploads the code, shows the serial output |
 
 </section>
 
 #### Step 1: Create the classroom
 
     --{{0}}--
-Create a new classroom on https://edrys-labs.github.io (see [Creating a Classroom](#Creating-a-Classroom)).
+On the station computer, create a new classroom on https://edrys-labs.github.io (see [Creating a Classroom](#Creating-a-Classroom)).
 Open `Settings` → `Main`, call it "Arduino Remote Lab", add a short description, and set the number of rooms to 0: students only need the Lobby and the station rooms.
 
 #### Step 2: Describe the lab
@@ -735,7 +736,7 @@ The form has separate fields for everyone, for students and for teachers, so you
 #### Step 3: Add the code editor
 
     --{{0}}--
-Click `Explore modules`, add the Code Editor (`module-monaco-editor`) and click its settings button.
+Click `Explore modules`, add the Monaco Editor (`module-monaco-editor`) and click its settings button.
 
 <section>
 
@@ -767,13 +768,13 @@ void loop() {
 #### Step 4: Add the camera
 
     --{{0}}--
-Add the Video Stream module (`module-streaming`). In its station settings, turn `video` on and `audio` off, and keep the method `webrtc`. Set `Show in` to `Station`.
+Add the Station Streaming module (`module-streaming`). In its station settings, turn `video` on and `audio` off, and keep the method `webrtc`. Set `Show in` to `Station`.
 The station shares its camera, and everyone who enters the station room sees it.
 
 #### Step 5: Add the terminal
 
     --{{0}}--
-Add the PyxTerm.js Terminal (`module-pyxtermjs`). It connects the station's browser to a small terminal server on the station computer, which does the actual compiling and uploading.
+Add the Python Terminal-Server (`module-pyxtermjs`). It connects the station's browser to a small terminal server on the station computer, which does the actual compiling and uploading.
 
 <section>
 
@@ -809,7 +810,7 @@ If your board is not on `/dev/ttyACM0`, check with `ls /dev/ttyACM* /dev/ttyUSB*
 #### Step 7: Open the station
 
     --{{0}}--
-Open `Settings` → `Stations` and open the station link in a browser on the station computer (see [Opening a Station](#Opening-a-Station)). Allow access to the camera when the browser asks.
+Open `Settings` → `Stations` and open the station link in a new tab of the same browser (see [Opening a Station](#Opening-a-Station)). Allow access to the camera when the browser asks.
 A new room `Station <name>` appears in the classroom and under `Connected stations`, showing the editor, the camera and the terminal. The terminal should report that it is connected.
 
 #### Step 8: Test it as a student
@@ -839,7 +840,7 @@ Ready-made labs like this one are listed under `Create a class` → `From a read
 AI agents such as Claude Code, GitHub Copilot or Cursor can help you build labs and modules, and they can answer your students' questions while they work.
 All of this is optional: a classroom works exactly the same without it, and nothing is set up on the hosted edrys-lite.
 
-!?[edrys-Lite tutorial: AI agents](https://www.youtube.com/watch?v=IEkxwEfK3rs)
+!?[edrys-lite tutorial: AI agents](https://www.youtube.com/watch?v=IEkxwEfK3rs)
 
 <section>
 
@@ -879,7 +880,7 @@ Then just describe what you need, for example:
 
 - *"Build a remote lab for an Arduino Uno: students write code in an editor, it is compiled and uploaded at the station, and they watch the board through a webcam."*
 - *"Students in my lab press Execute and nothing happens. Here is my classroom file."*
-- *"Write an Edrys module where the teacher asks a question and students vote."*
+- *"Write an edrys-lite module where the teacher asks a question and students vote."*
 
 </section>
 
@@ -928,7 +929,7 @@ npx @edryslabs/edrys-dev init my-lab
 ```
 
     --{{0}}--
-This creates `my-lab` with a starter `lab.yml`, the agent configuration and instructions, and offers to install the edrys skills.
+This creates `my-lab` with a starter `lab.yml`, the agent configuration and instructions, and offers to install the edrys-lite skills.
 Open the folder in your agent and write "start": the agent starts edrys-dev itself, so don't start it by hand as well.
 
     --{{1}}--
@@ -1035,33 +1036,104 @@ Keep in mind that everyone who is allowed to work in a room can change the conte
 
 ## Troubleshooting
 
+Find your problem by topic:
+
+- [Classroom and Members](#Classroom-and-Members): problems with joining, members, modules and lost classes
+- [Station and Terminal](#Station-and-Terminal): problems with the station room, the terminal, Execute and the camera
+- [Board and Upload](#Board-and-Upload): problems with getting the code onto the board
+- [AI Agents](#AI-Agents): problems with the tutor and the agent chat
+
+### Classroom and Members
+
 <section>
 
-**Others don't show up, or the classroom stays empty**
+#### Others don't show up, or the classroom stays empty
 
 Your network probably blocks direct WebRTC connections. Switch to WebSocket in `Settings` → `Communication` and share the new link from that tab (see [Communication](#Communication)).
 
-**A student cannot change anything**
+#### A student cannot change anything
 
 The student is a visitor: the members list contains students, but not this one. Add their User ID, or empty the student list to let everyone in.
 
-**A module does not appear in a room**
+#### A module does not appear in a room
 
 Check the `Show in` field of the module (see [Show in](#Show-in)). Room names must match as a whole: `Room 1` does not include `Room 10`.
 
-**A station room disappeared**
-
-The station tab was closed or its device lost its connection. Open the station link on the device again.
-
-**My classroom is gone**
+#### My classroom is gone
 
 Classrooms are stored in the browser. A different browser, a private window, or cleared site data starts empty. Restore your classroom from a backup (see [Backup, Restore and Templates](#Backup%2C-Restore-and-Templates)).
 
-**Students don't see the tutor button**
+</section>
+
+### Station and Terminal
+
+<section>
+
+#### A station room disappeared
+
+The station tab was closed or its device lost its connection. Open the station link on the device again.
+
+#### The terminal says it is not connected
+
+The terminal server is not running on the station computer. Start the Docker container again (see Step 6 of the tutorial) and keep it running, then reload the station tab. The terminal's `server` setting must point to it, by default `http://localhost:5000/pty`.
+
+#### Execute does nothing
+
+The editor's `runCommand` and the terminal's `execute` must have the same name, for example `execute`. If it only fails for students, tick `student` under `enable` in the terminal's station settings.
+
+#### The camera picture stays black
+
+Allow camera access in the station's browser, and close other programs that use the camera. In the Station Streaming settings, `video` must be on.
+
+</section>
+
+### Board and Upload
+
+<section>
+
+#### The upload fails or the port is not found
+
+The board must be plugged in before you start the container. Check its port with `ls /dev/ttyACM* /dev/ttyUSB*` and use it both in the `docker run` command and in the terminal's `port` setting.
+
+#### The upload fails with `Permission denied`
+
+The container is not allowed to write to the board, and the upload stops with a message like `can't open device "/dev/ttyACM0": Permission denied`. Start the container with the group that owns the port:
+
+``` bash
+docker run -it -p 127.0.0.1:5000:5000 \
+  --device=/dev/ttyACM0:/dev/ttyACM0 \
+  --group-add $(stat -c %g /dev/ttyACM0) \
+  edryslabs/module-pyxtermjs:latest
+```
+
+#### Execute runs, but the code does not reach the board
+
+Check the terminal's `workflow` setting. It decides how the code from the editor is compiled and uploaded, and fills in the `board`, `port`, `baud` and the upload script. Pick the one that matches your board: `arduino-avr` (Uno, Mega, Nano, Leonardo), `arduino-esp32`, `arduino-nano-esp32`, `arduino-stm32`, `avr-gcc`, `micropython` or `calliope-mini-v2`. If none fits, leave it empty and write your own `script` (see the [terminal module's README](https://github.com/edrys-labs/module-pyxtermjs)).
+ESP32 devkits (`arduino-esp32`) also need the `edryslabs/module-pyxtermjs:esp32` image instead of `:latest`.
+
+#### Compiling fails for another board or a missing library
+
+The Docker image only comes with the cores and libraries for common Arduino boards such as the Uno. For other boards or libraries, build your own image on top of it with a `Dockerfile`:
+
+``` dockerfile
+FROM edryslabs/module-pyxtermjs:latest
+RUN arduino-cli core update-index && arduino-cli core install arduino:samd
+RUN arduino-cli lib install "Adafruit NeoPixel"
+```
+
+Build it with `docker build -t my-station .`, and start `my-station` instead of `edryslabs/module-pyxtermjs:latest`.
+
+</section>
+
+### AI Agents
+
+<section>
+
+#### Students don't see the tutor button
 
 The tutor only works while the teacher's edrys-dev tab (`/?dev`) is open and the switch `Tutor answers students` is on (see [The Tutor for Students](#The-Tutor-for-Students)).
 
-**The agent doesn't answer in the chat**
+#### The agent doesn't answer in the chat
 
 Check that your agent runs in the lab folder. Some agents don't notice new messages while they are idle; start the `chat` prompt of the edrys server once (in VS Code Copilot: `/edrys.chat`).
 
@@ -1142,7 +1214,7 @@ If the direct connection attempt fails due to restrictive NATs or firewalls, the
 
 
     {{7}}
-> More confusing information on WebRTC:
+> Another explanation of WebRTC:
 >
 >     --{{7}}--
 > Simply listen to another explanation on YouTube:
@@ -1197,7 +1269,7 @@ Bob 👨🏾‍💻
 ```
 
     --{{4}}--
-How can the same problem be solved for a network with messages losses, fluctuating users and no central authority.
+How can the same problem be solved for a network with message losses, fluctuating users and no central authority?
 !?[](videos/edrys_06-4.webm)
 
     {{4}}
@@ -1265,14 +1337,14 @@ There is no server that could decide what is correct, so every browser checks th
 ## Developing Modules
 
     --{{0}}--
-Edrys labs are based on the concept of "modules".
+edrys-lite labs are based on the concept of "modules".
 A module is a classroom/lab building block.
 You can create your own modules or explore existing modules and add them to your classroom.
 
     --{{1}}--
 A module is just an HTML page that is run in an iframe and shown to your students, teachers, and on stations.
 You can make the module behave differently depending on where it is currently loaded.
-Modules use the Edrys.js library to send and receive messages in real time, allowing you to build any live functionality without setting up any real-time infrastructure, authenticating users, or configuring anything else, as that is all handled upstream by Edrys.
+Modules use the edrys.js library to send and receive messages in real time, allowing you to build any live functionality without setting up any real-time infrastructure, authenticating users, or configuring anything else, as that is all handled upstream by edrys-lite.
 
       {{1}}
 <!-- data-marker="14 0 14 200 log" -->
@@ -1302,14 +1374,14 @@ The two stylesheets give the module the classroom's look, in its light or dark t
 
     --{{2}}--
 You can also inspect the reference module, which is a good starting point for developing your own modules.
-It shows how to use the edrys.js library and how to interact with the environment to send and receive messages, update the state.
+It shows how to use the edrys.js library and how to interact with the environment to send and receive messages and update the state.
 
       {{2}}
 https://github.com/edrys-labs/module-reference/blob/main/index.html
 
 
     --{{3}}--
-You can also explore existing ready-to-use modules, check out the:
+You can also explore existing ready-to-use modules, for example:
 
       {{3}}
 [`edrys-module` tag on GitHub](https://github.com/topics/edrys-module).
@@ -1324,7 +1396,7 @@ A module only accepts messages from the edrys-lite page that embeds it. Messages
 ### `edrys.js`
 
     --{{0}}--
-The Edrys JavaScript client library provides an interface to interact with Edrys live classrooms.
+The edrys.js client library provides an interface to interact with edrys-lite live classrooms.
 It includes reactive properties and various functions to manage messaging, updates, and local storage.
 
 #### Properties
@@ -1337,10 +1409,10 @@ The global `Edrys` object provides the following properties, which tell your mod
 
 ##### `Edrys.ready`
 
-__Boolean indicating if Edrys is initialized.__
+__Boolean indicating if edrys-lite is initialized.__
 
     --{{1}}--
-This boolean property indicates whether the Edrys system has finished initializing and is fully prepared to manage module interactions, ensuring that all functionalities are available before executing module-specific operations.
+This boolean property indicates whether edrys-lite has finished initializing and is fully prepared to manage module interactions, ensuring that all functionalities are available before executing module-specific operations.
 
 ```js
 console.log(Edrys.ready); // true or false
@@ -1421,7 +1493,7 @@ console.log(Edrys.module.stationConfig);
 __Reactive object representing the live classroom state.__
 
     --{{5}}--
-This reactive state object represents the overall classroom environment by providing real-time information about the users who are currently present and the available rooms, which enables modules to update and respond dynamically as the classroom state changes. It is read-only: Edrys replaces it with a fresh snapshot on every update, so read it inside `Edrys.onUpdate` rather than keeping a reference, and use `Edrys.getState` to share data. The same applies to `Edrys.liveRoom` and `Edrys.liveUser`.
+This reactive state object represents the overall classroom environment by providing real-time information about the users who are currently present and the available rooms, which enables modules to update and respond dynamically as the classroom state changes. It is read-only: edrys-lite replaces it with a fresh snapshot on every update, so read it inside `Edrys.onUpdate` rather than keeping a reference, and use `Edrys.getState` to share data. The same applies to `Edrys.liveRoom` and `Edrys.liveUser`.
 
 ```js
 // Users currently present in the classroom, keyed by their ID:
@@ -1517,7 +1589,7 @@ dbg('Survey Module Ready');
 __The ID of the classroom.__
 
     --{{9}}--
-This property holds the unique ID of the classroom the module is loaded in, the same ID that appears in the classroom link. Use it to tell classrooms apart, for example as part of a key when your module stores data outside of edrys.
+This property holds the unique ID of the classroom the module is loaded in, the same ID that appears in the classroom link. Use it to tell classrooms apart, for example as part of a key when your module stores data outside of edrys-lite.
 
 ```js
 console.log(Edrys.class_id);
@@ -1548,17 +1620,17 @@ console.log(document.documentElement.dataset.theme); // the same
 
     --{{0}}--
 The Event Handling section details how modules can register callback functions to respond to important system events.
-These methods let you execute custom code when the Edrys system is fully initialized or when any real-time state updates occur, ensuring that your module remains synchronized with the dynamic classroom environment.
+These methods let you execute custom code when edrys-lite is fully initialized or when any real-time state updates occur, ensuring that your module remains synchronized with the dynamic classroom environment.
 
       {{1}}
 <section>
 
 ##### `Edrys.onReady(handler)`
 
-__Register a handler to be called when Edrys is ready.__
+__Register a handler to be called when edrys-lite is ready.__
 
     --{{1}}--
-This method allows you to register a callback function that will be executed once the Edrys system has fully loaded and is ready to handle module interactions. The handler runs only once, so it is the right place for one-time setup such as creating an editor.
+This method allows you to register a callback function that will be executed once edrys-lite has fully loaded and is ready to handle module interactions. The handler runs only once, so it is the right place for one-time setup such as creating an editor.
 
 ```javascript
 Edrys.onReady(() => console.log("Module is loaded!"));
@@ -1591,14 +1663,14 @@ __Register a handler to be called when the classroom's theme changes.__
 
     --{{3}}--
 The handler receives the new theme, `"light"` or `"dark"`, the first time with the first update and then whenever the user switches the theme. It returns a function that removes the handler.
-CSS that uses the `--edrys-*` variables switches by itself; only code that sets colours in JavaScript, such as an editor or terminal theme, a chart or a canvas, needs this handler.
+CSS that uses the `--edrys-*` variables switches by itself; only code that sets colors in JavaScript, such as an editor or terminal theme, a chart or a canvas, needs this handler.
 
 ```javascript
 const color = (name) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 
 function applyTheme() {
-  // e.g. rebuild an editor theme from the classroom's colours
+  // e.g. rebuild an editor theme from the classroom's colors
   chart.options.color = color("--edrys-text");
   chart.update();
 }
@@ -1702,7 +1774,7 @@ Edrys.getItem("key");
 #### State Management
 
     --{{0}}--
-Edrys.js initializes by listening to message events from its parent frame and sets up reactive state management using Yjs.
+edrys.js initializes by listening to message events from its parent frame and sets up reactive state management using Yjs.
 It therefore uses the same datatypes as Yjs.
 The state is kept per room: every room has its own copy, shared by everyone in it.
 
@@ -1825,7 +1897,7 @@ WebRTC streams use the STUN/TURN servers configured for the classroom.
 If WebRTC is not available, you can use a WebSocket relay as a fallback.
 
     {{2}}
-Only members in the station's room receive a stream: a viewer is connected only after it asked for the stream through a signed edrys message, and a WebSocket stream uses a random relay room that is handed out the same way.
+Only members in the station's room receive a stream: a viewer is connected only after it asked for the stream through a signed edrys-lite message, and a WebSocket stream uses a random relay room that is handed out the same way.
 
     {{3}}
 <section>
@@ -1895,7 +1967,7 @@ Edrys.onStream((stream, settings) => {
 ### Metadata
 
     --{{0}}--
-Edrys scrapes module HTML files for metadata. It looks at meta tags in your HTML
+edrys-lite scrapes module HTML files for metadata. It looks at meta tags in your HTML
 and stores this information. The following meta tags can be set:
 
 - `title`: \
@@ -1910,15 +1982,15 @@ and stores this information. The following meta tags can be set:
   It accepts the same entries as the `Show in` field of the module settings (see [Show in](#Show-in)), e.g. `*`, `lobby`, `station` or room names.
 
 - `fetch`: \
-  this cannot be used for every module, but it allows to fetch the index.html directly without the need of hosting.
+  this cannot be used for every module, but it allows fetching the index.html directly without the need of hosting.
   This is especially useful for modules that might change in the future, but you want to have a stable version.
   Hence, you can use the URL to a tagged version on GitHub, which will not destroy other experiments if the module configuration changes.
   Such modules are inlined and run on a `data:` URL, i.e. with an opaque origin.
 
-  Checkout the Markdown-It module on: https://github.com/edrys-labs/module-markdown-it
+  Check out the Markdown-It module on: https://github.com/edrys-labs/module-markdown-it
 
 - `module-config`: \
-    a JSON object that is passed to edrys which will then create a simple form to configure the module.
+    a JSON object that is passed to edrys-lite, which will then create a simple form to configure the module.
     The form fields are dynamically generated based on the schema provided. An example of a schema can be found in the [Markdown-It module (html head)](https://github.com/edrys-labs/module-markdown-it/blob/main/index.html#L15).
 
 #### Module Configuration Schema
@@ -1989,12 +2061,12 @@ Your module gets it from two stylesheets, linked after `edrys.js` and before you
 ```
 
     --{{0}}--
-[water.css](https://watercss.kognise.dev) styles plain HTML. `edrys-module.css` sets its colours from the classroom's theme, the fonts (Noto Sans, and JetBrains Mono for code), and a few parts for the module's layout.
+[water.css](https://watercss.kognise.dev) styles plain HTML. `edrys-module.css` sets its colors from the classroom's theme, the fonts (Noto Sans, and JetBrains Mono for code), and a few parts for the module's layout.
 
-#### Colours
+#### Colors
 
     --{{0}}--
-Take colours from the `--edrys-*` variables instead of writing hex values; then your CSS switches with the theme by itself.
+Take colors from the `--edrys-*` variables instead of writing hex values; then your CSS switches with the theme by itself.
 
 <section>
 
@@ -2002,7 +2074,7 @@ Take colours from the `--edrys-*` variables instead of writing hex values; then 
 | ---------------------------------- | ----------------------------------------------------------------------------------------------- |
 | page, text, headings, muted text   | `--edrys-bg`, `--edrys-text`, `--edrys-heading`, `--edrys-muted`                                |
 | buttons, main action, fields       | `--edrys-button`, `--edrys-primary`, `--edrys-on-primary`, `--edrys-field`, `--edrys-field-line` |
-| status                             | `--edrys-ok`, `--edrys-warn`, `--edrys-error`, and the pill colours `--edrys-ok-pill` etc.       |
+| status                             | `--edrys-ok`, `--edrys-warn`, `--edrys-error`, and the pill colors `--edrys-ok-pill` etc.       |
 | code and editors                   | `--edrys-code-bg`, `--edrys-code-text`, `--edrys-keyword`, `--edrys-number`, `--edrys-selection` |
 | terminals (dark in both themes)    | `--edrys-terminal`, `--edrys-on-terminal`                                                       |
 | fonts                              | `--edrys-font`, `--edrys-mono`                                                                  |
@@ -2056,7 +2128,7 @@ The `edrys-module` skill for AI agents (see [Skills for AI Agents](#Skills-for-A
 
     --{{0}}--
 To simplify the development of small modules, a module can also be declared in a single YAML file instead of an HTML page.
-Edrys fetches the file and builds the HTML page from it.
+edrys-lite fetches the file and builds the HTML page from it.
 A URL is treated as a YAML module if it ends in `.yml` or `.yaml`.
 
     --{{1}}--
@@ -2064,7 +2136,7 @@ The keys mirror the meta tags of an HTML module. With `load` you list the script
 
       {{1}}
 ``` yaml
-name: Hello Edrys                      # module name (like <title>)
+name: Hello edrys-lite                 # module name (like <title>)
 description: Greets everyone in the room. See <a href="https://github.com/edrys-labs">edrys-labs</a>
 icon: mdi-hand-wave                    # optional, a Material Design icon name
 show-in:                               # optional, a list; default is '*'
