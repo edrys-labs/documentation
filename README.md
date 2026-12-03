@@ -106,7 +106,7 @@ A short version of the ID is shown there; the copy button next to it copies the 
 
 - Your ID is tied to **this browser**. Another browser, another device, or a private window gives you a different ID.
 - Clearing the site data of your browser deletes your ID and the classrooms stored in it. Download a backup of your classrooms first (see [Backup, Restore and Templates](#Backup%2C-Restore-and-Templates)).
-- The same menu also lets you switch the language of the interface and the theme: `Light`, `Dark`, or `System` to follow your device.
+- The same menu also lets you switch the language of the interface and the theme: `Light`, `Dark`, or `System` to follow your device. The modules follow your language too, where they have been translated; text the teacher wrote, such as a task description or start code, stays as it was written.
 - In the `Display name` field of the menu you can choose the name others see, up to 32 characters. It is saved in this browser and applies in every classroom; clear the field to go back to your short ID. Stations have their own names (see [Opening a Station](#Opening-a-Station)).
 - A display name is not checked and does not have to be unique, so the short ID always stays visible next to it. Your role never depends on your name: someone called "Teacher" is still shown as a student.
 
@@ -1616,6 +1616,23 @@ console.log(document.documentElement.dataset.theme); // the same
 
 </section>
 
+    {{11}}
+<section>
+
+##### `Edrys.language`
+
+__The user's interface language, e.g. `"en"`, `"de"`, `"uk"`, `"ar"` or `"es"`.__
+
+    --{{11}}--
+This property holds the language the user picked in the classroom's menu, `"en"` until the first update arrives. edrys.js also puts it on the module's page as `<html lang="de">`. It does not set the text direction: a module that has Arabic texts sets `dir="rtl"` itself where it needs it, so an untranslated module is not mirrored.
+
+```js
+console.log(Edrys.language); // "de"
+console.log(document.documentElement.lang); // the same
+```
+
+</section>
+
 #### Event Handling
 
     --{{0}}--
@@ -1678,6 +1695,42 @@ function applyTheme() {
 applyTheme();
 const stop = Edrys.onTheme?.(applyTheme);
 ```
+
+</section>
+
+      {{4}}
+<section>
+
+##### `Edrys.onLanguage(handler)`
+
+__Register a handler to be called when the user picks another language.__
+
+    --{{4}}--
+The handler receives the new language, e.g. `"de"`. It is called with the first update when the language is not English, and then whenever the user switches. It returns a function that removes the handler.
+A module keeps its own texts in a small table, one entry per language, and falls back to English for a missing language or text. Texts set from JavaScript, such as a status, are drawn again in the handler.
+
+```javascript
+const TEXTS = {
+  en: { run: "Run", connected: "connected" },
+  de: { run: "Ausführen", connected: "verbunden" },
+};
+
+function t(key) {
+  const texts = TEXTS[(Edrys.language || "en").split("-")[0]] || TEXTS.en;
+  return texts[key] ?? TEXTS.en[key];
+}
+
+function translate() {
+  document.getElementById("run").textContent = t("run");
+  status.textContent = t("connected");
+}
+
+translate();
+Edrys.onLanguage?.(translate);
+```
+
+    --{{4}}--
+Only the module's own texts are translated. Values from the configuration, message subjects, device output and anything the teacher wrote stay as they are. Text a module sends to everyone in the room, or stores in the shared state, must not depend on one user's language: send a key or a state, and let every user draw the text.
 
 </section>
 
@@ -1976,6 +2029,12 @@ and stores this information. The following meta tags can be set:
 - `description`: \
   module description that will be shown to people adding your module.
   It is shown as plain text: line breaks (`<br>`) and `http(s)` links (`<a href="...">`) are kept, all other HTML is removed.
+  The tag without `lang` is the English description; add one tag per language after it, which is shown to users with that language:
+
+  ```html
+  <meta name="description" content="A shared code editor." />
+  <meta name="description" lang="de" content="Ein gemeinsamer Code-Editor." />
+  ```
 
 - `show-in`: \
   defines where the module will be shown by default.
@@ -1997,7 +2056,22 @@ and stores this information. The following meta tags can be set:
 
     --{{0}}--
 The schema has one entry per configuration type (`config`, `studentConfig`, `teacherConfig`, `stationConfig`), each listing its fields.
-Every field has a `type`, and optionally a `hint` shown below it and a `default` value. The default is what the form starts with, so the form never saves a value the module would not use by itself.
+Every field has a `type`, and optionally a `label` (otherwise the field's name, written out), a `hint` shown below it and a `default` value. The default is what the form starts with, so the form never saves a value the module would not use by itself.
+
+    --{{0}}--
+`label` and `hint` can be a text, or one text per language: the form shows the user's language, else English, else any of them.
+
+```json
+{
+  "config": {
+    "value": {
+      "type": "code-area",
+      "label": { "en": "Start code", "de": "Startcode" },
+      "hint": { "en": "Initial code shown in the editor", "de": "Startcode im Editor" }
+    }
+  }
+}
+```
 
 | Type | Field Created |
 |------|---------------|
@@ -2138,6 +2212,7 @@ The keys mirror the meta tags of an HTML module. With `load` you list the script
 ``` yaml
 name: Hello edrys-lite                 # module name (like <title>)
 description: Greets everyone in the room. See <a href="https://github.com/edrys-labs">edrys-labs</a>
+                                       # or one per language: { en: Greets …, de: Begrüßt … }
 icon: mdi-hand-wave                    # optional, a Material Design icon name
 show-in:                               # optional, a list; default is '*'
   - lobby
